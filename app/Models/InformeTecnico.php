@@ -10,6 +10,8 @@ class InformeTecnico extends Model
 {
     use HasFactory;
 
+    protected $table = 'informes_tecnicos';
+
     protected $fillable = ['orden_servicio_id', 'tecnico_id', 'fecha', 'resumen', 'estado_final'];
 
     protected function casts(): array
