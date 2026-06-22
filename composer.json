@@ -2,6 +2,7 @@
     "name": "pelaez-motors/sistema-taller",
     "type": "project",
     "description": "Sistema web MVC para la gestion de Peláez Motors S.A.C.",
+    "license": "proprietary",
     "require": {
         "php": "^8.2",
         "laravel/framework": "^12.0",
