@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Tecnico extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['nombre', 'apellido', 'especialidad', 'telefono', 'estado', 'user_id'];
+
+    public function usuario(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function ordenesServicio(): HasMany
+    {
+        return $this->hasMany(OrdenServicio::class);
+    }
+
+    public function informes(): HasMany
+    {
+        return $this->hasMany(InformeTecnico::class);
+    }
+
+    public function getNombreCompletoAttribute(): string
+    {
+        return "{$this->nombre} {$this->apellido}";
+    }
+}
