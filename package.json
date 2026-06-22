@@ -6,7 +6,6 @@
         "build": "vite build"
     },
     "devDependencies": {
-        "@vitejs/plugin-laravel": "^1.2.0",
         "axios": "^1.7.9",
         "bootstrap": "^5.3.3",
         "concurrently": "^9.1.2",
