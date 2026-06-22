@@ -5,7 +5,7 @@
     @csrf
     @if($tecnico->exists) @method('PUT') @endif
     <div class="row g-3">
-        @foreach(['nombre' => 'Nombre', 'apellido' => 'Apellido', 'especialidad' => 'Especialidad', 'telefono' => 'Telefono'] as $field => $label)
+        @foreach(['nombre' => 'Nombre', 'apellido' => 'Apellido', 'especialidad' => 'Especialidad', 'telefono' => 'Telefono', 'correo' => 'Correo'] as $field => $label)
             <div class="col-md-6">
                 <label class="form-label">{{ $label }}</label>
                 <input name="{{ $field }}" value="{{ old($field, $tecnico->$field) }}" class="form-control @error($field) is-invalid @enderror">

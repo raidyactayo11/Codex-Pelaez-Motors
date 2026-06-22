@@ -11,7 +11,7 @@ class Repuesto extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['codigo', 'nombre', 'descripcion', 'stock', 'stock_minimo', 'precio', 'estado'];
+    protected $fillable = ['codigo', 'nombre', 'categoria', 'descripcion', 'stock', 'stock_minimo', 'precio', 'imagen', 'estado'];
 
     protected function casts(): array
     {

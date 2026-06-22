@@ -30,6 +30,8 @@ class VentaRequest extends FormRequest
             'fecha' => ['required', 'date'],
             'tipo' => ['required', Rule::in(['repuestos', 'servicio', 'mixto'])],
             'metodo_pago' => ['required', Rule::in(['efectivo', 'tarjeta', 'transferencia', 'yape', 'plin'])],
+            'estado_yape' => ['nullable', Rule::in(['pendiente', 'confirmado'])],
+            'comprobante_yape' => ['nullable', 'image', 'max:4096'],
             'detalles' => ['required', 'array', 'min:1'],
             'detalles.*.repuesto_id' => ['nullable', 'exists:repuestos,id'],
             'detalles.*.descripcion' => ['required', 'string', 'max:180'],

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('page-title', $cliente->exists ? 'Editar cliente' : 'Registrar cliente')
 @section('content')
-<form method="POST" action="{{ $cliente->exists ? route('clientes.update', $cliente) : route('clientes.store') }}" class="form-section p-4">
+<form method="POST" enctype="multipart/form-data" action="{{ $cliente->exists ? route('clientes.update', $cliente) : route('clientes.store') }}" class="form-section p-4">
     @csrf
     @if($cliente->exists) @method('PUT') @endif
     <div class="row g-3">
@@ -12,6 +12,10 @@
                 @error($field)<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
         @endforeach
+        <div class="col-md-6">
+            <label class="form-label">Foto</label>
+            <input type="file" name="foto" accept="image/*" class="form-control">
+        </div>
         <div class="col-12">
             <label class="form-label">Observaciones</label>
             <textarea name="observaciones" class="form-control" rows="3">{{ old('observaciones', $cliente->observaciones) }}</textarea>

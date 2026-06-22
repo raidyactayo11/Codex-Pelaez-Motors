@@ -23,6 +23,7 @@ class ClienteRequest extends FormRequest
             'telefono' => ['nullable', 'string', 'max:25'],
             'email' => ['nullable', 'email', 'max:150'],
             'direccion' => ['nullable', 'string', 'max:180'],
+            'foto' => ['nullable', 'image', 'max:2048'],
             'observaciones' => ['nullable', 'string'],
         ];
     }

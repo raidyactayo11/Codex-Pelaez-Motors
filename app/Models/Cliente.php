@@ -10,7 +10,7 @@ class Cliente extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['dni', 'nombre', 'apellido', 'telefono', 'email', 'direccion', 'observaciones'];
+    protected $fillable = ['dni', 'nombre', 'apellido', 'telefono', 'email', 'direccion', 'foto', 'user_id', 'observaciones'];
 
     public function ordenesServicio(): HasMany
     {
@@ -20,6 +20,11 @@ class Cliente extends Model
     public function ventas(): HasMany
     {
         return $this->hasMany(Venta::class);
+    }
+
+    public function vehiculos(): HasMany
+    {
+        return $this->hasMany(Vehiculo::class);
     }
 
     public function getNombreCompletoAttribute(): string

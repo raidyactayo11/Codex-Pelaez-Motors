@@ -28,9 +28,18 @@ class RepuestoController extends Controller
         return view('repuestos.form', ['repuesto' => new Repuesto()]);
     }
 
+    public function show(Repuesto $repuesto): View
+    {
+        $repuesto->load('detalleVentas.venta.cliente');
+
+        return view('repuestos.show', compact('repuesto'));
+    }
+
     public function store(RepuestoRequest $request): RedirectResponse
     {
-        Repuesto::create($request->validated());
+        $data = $request->validated();
+        $data['imagen'] = $request->file('imagen')?->store('repuestos', 'public');
+        Repuesto::create($data);
 
         return redirect()->route('repuestos.index')->with('success', 'Repuesto registrado correctamente.');
     }
@@ -42,7 +51,11 @@ class RepuestoController extends Controller
 
     public function update(RepuestoRequest $request, Repuesto $repuesto): RedirectResponse
     {
-        $repuesto->update($request->validated());
+        $data = $request->validated();
+        if ($request->hasFile('imagen')) {
+            $data['imagen'] = $request->file('imagen')->store('repuestos', 'public');
+        }
+        $repuesto->update($data);
 
         return redirect()->route('repuestos.index')->with('success', 'Repuesto actualizado correctamente.');
     }

@@ -39,8 +39,15 @@ class InformeTecnicoController extends Controller
 
     public function show(InformeTecnico $informe): View
     {
-        $informe->load(['ordenServicio.cliente', 'ordenServicio.repuestos', 'tecnico']);
+        $informe->load(['ordenServicio.cliente', 'ordenServicio.vehiculo', 'ordenServicio.repuestos', 'ordenServicio.insumos', 'tecnico']);
 
         return view('informes.show', compact('informe'));
+    }
+
+    public function imprimir(InformeTecnico $informe): View
+    {
+        $informe->load(['ordenServicio.cliente', 'ordenServicio.vehiculo', 'ordenServicio.repuestos', 'ordenServicio.insumos', 'ordenServicio.evidencias', 'tecnico']);
+
+        return view('informes.print', compact('informe'));
     }
 }

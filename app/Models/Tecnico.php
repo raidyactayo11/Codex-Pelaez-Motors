@@ -11,7 +11,7 @@ class Tecnico extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nombre', 'apellido', 'especialidad', 'telefono', 'estado', 'user_id'];
+    protected $fillable = ['nombre', 'apellido', 'especialidad', 'telefono', 'correo', 'estado', 'user_id'];
 
     public function usuario(): BelongsTo
     {

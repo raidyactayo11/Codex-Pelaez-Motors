@@ -16,13 +16,18 @@ class OrdenServicio extends Model
 
     protected $fillable = [
         'cliente_id',
+        'vehiculo_id',
         'tecnico_id',
         'fecha_ingreso',
         'fecha_salida',
+        'tipo_servicio',
         'motivo_ingreso',
         'diagnostico_tecnico',
         'trabajo_realizado',
         'observaciones',
+        'recomendaciones',
+        'observaciones_finales',
+        'firma_digital',
         'estado',
         'costo_mano_obra',
     ];
@@ -46,6 +51,11 @@ class OrdenServicio extends Model
         return $this->belongsTo(Tecnico::class);
     }
 
+    public function vehiculo(): BelongsTo
+    {
+        return $this->belongsTo(Vehiculo::class);
+    }
+
     public function repuestos(): BelongsToMany
     {
         return $this->belongsToMany(Repuesto::class, 'orden_servicio_repuesto')
@@ -56,6 +66,18 @@ class OrdenServicio extends Model
     public function venta(): HasOne
     {
         return $this->hasOne(Venta::class);
+    }
+
+    public function insumos(): BelongsToMany
+    {
+        return $this->belongsToMany(Insumo::class, 'orden_servicio_insumo')
+            ->withPivot(['cantidad', 'precio_unitario', 'subtotal'])
+            ->withTimestamps();
+    }
+
+    public function evidencias(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(EvidenciaServicio::class);
     }
 
     public function informeTecnico(): HasOne
@@ -70,6 +92,6 @@ class OrdenServicio extends Model
 
     public function totalServicio(): float
     {
-        return (float) $this->costo_mano_obra + $this->totalRepuestos();
+        return (float) $this->costo_mano_obra + $this->totalRepuestos() + (float) $this->insumos->sum('pivot.subtotal');
     }
 }

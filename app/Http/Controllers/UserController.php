@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\UserRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
 class UserController extends Controller
@@ -17,6 +19,11 @@ class UserController extends Controller
     public function create(): View
     {
         return view('usuarios.form', ['usuario' => new User(['activo' => true])]);
+    }
+
+    public function show(User $usuario): View
+    {
+        return view('usuarios.show', compact('usuario'));
     }
 
     public function store(UserRequest $request): RedirectResponse
@@ -50,5 +57,16 @@ class UserController extends Controller
         $usuario->update(['activo' => false]);
 
         return redirect()->route('usuarios.index')->with('success', 'Usuario desactivado correctamente.');
+    }
+
+    public function resetPassword(Request $request, User $usuario): RedirectResponse
+    {
+        $data = $request->validate([
+            'password' => ['required', 'confirmed', 'min:8'],
+        ]);
+
+        $usuario->update(['password' => Hash::make($data['password'])]);
+
+        return back()->with('success', 'Contrasena restablecida correctamente.');
     }
 }

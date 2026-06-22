@@ -16,18 +16,21 @@ class AuthController extends Controller
 
     public function authenticate(Request $request): RedirectResponse
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
+        $data = $request->validate([
+            'login' => ['required', 'string'],
             'password' => ['required'],
         ]);
+
+        $field = filter_var($data['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $credentials = [$field => $data['login'], 'password' => $data['password'], 'activo' => true];
 
         if (Auth::attempt([...$credentials, 'activo' => true], $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('dashboard'));
+            return redirect()->intended($this->dashboardFor(Auth::user()->role));
         }
 
-        return back()->withErrors(['email' => 'Las credenciales no son validas o el usuario esta inactivo.'])->onlyInput('email');
+        return back()->withErrors(['login' => 'Las credenciales no son validas o el usuario esta inactivo.'])->onlyInput('login');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -37,5 +40,14 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
+    }
+
+    private function dashboardFor(string $role): string
+    {
+        return match ($role) {
+            'tecnico' => route('tecnico.dashboard'),
+            'cliente' => route('cliente.dashboard'),
+            default => route('dashboard'),
+        };
     }
 }

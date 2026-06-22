@@ -30,6 +30,13 @@ class TecnicoController extends Controller
         return view('tecnicos.form', ['tecnico' => new Tecnico(), 'usuarios' => User::where('role', 'tecnico')->get()]);
     }
 
+    public function show(Tecnico $tecnico): View
+    {
+        $tecnico->load('ordenesServicio.cliente', 'ordenesServicio.vehiculo');
+
+        return view('tecnicos.show', compact('tecnico'));
+    }
+
     public function store(TecnicoRequest $request): RedirectResponse
     {
         Tecnico::create($request->validated());
@@ -51,8 +58,8 @@ class TecnicoController extends Controller
 
     public function destroy(Tecnico $tecnico): RedirectResponse
     {
-        $tecnico->delete();
+        $tecnico->update(['estado' => 'inactivo']);
 
-        return redirect()->route('tecnicos.index')->with('success', 'Tecnico eliminado correctamente.');
+        return redirect()->route('tecnicos.index')->with('success', 'Tecnico desactivado correctamente.');
     }
 }

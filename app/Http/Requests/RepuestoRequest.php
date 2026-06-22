@@ -19,10 +19,12 @@ class RepuestoRequest extends FormRequest
         return [
             'codigo' => ['required', 'string', 'max:50', Rule::unique('repuestos', 'codigo')->ignore($repuestoId)],
             'nombre' => ['required', 'string', 'max:150'],
+            'categoria' => ['nullable', 'string', 'max:120'],
             'descripcion' => ['nullable', 'string'],
             'stock' => ['required', 'integer', 'min:0'],
             'stock_minimo' => ['required', 'integer', 'min:0'],
             'precio' => ['required', 'numeric', 'min:0'],
+            'imagen' => ['nullable', 'image', 'max:2048'],
             'estado' => ['required', Rule::in(['activo', 'inactivo'])],
         ];
     }

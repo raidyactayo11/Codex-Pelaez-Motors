@@ -29,9 +29,18 @@ class ClienteController extends Controller
         return view('clientes.form', ['cliente' => new Cliente()]);
     }
 
+    public function show(Cliente $cliente): View
+    {
+        $cliente->load(['vehiculos.ordenesServicio', 'ventas']);
+
+        return view('clientes.show', compact('cliente'));
+    }
+
     public function store(ClienteRequest $request): RedirectResponse
     {
-        Cliente::create($request->validated());
+        $data = $request->validated();
+        $data['foto'] = $request->file('foto')?->store('clientes', 'public');
+        Cliente::create($data);
 
         return redirect()->route('clientes.index')->with('success', 'Cliente registrado correctamente.');
     }
@@ -43,7 +52,11 @@ class ClienteController extends Controller
 
     public function update(ClienteRequest $request, Cliente $cliente): RedirectResponse
     {
-        $cliente->update($request->validated());
+        $data = $request->validated();
+        if ($request->hasFile('foto')) {
+            $data['foto'] = $request->file('foto')->store('clientes', 'public');
+        }
+        $cliente->update($data);
 
         return redirect()->route('clientes.index')->with('success', 'Cliente actualizado correctamente.');
     }

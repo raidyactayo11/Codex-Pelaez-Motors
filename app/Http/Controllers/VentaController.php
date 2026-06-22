@@ -60,6 +60,9 @@ class VentaController extends Controller
                 'monto' => $total,
                 'metodo_pago' => $request->validated('metodo_pago'),
                 'estado_pago' => 'validado',
+                'estado_yape' => $request->validated('metodo_pago') === 'yape' ? $request->validated('estado_yape', 'pendiente') : null,
+                'comprobante_yape' => $request->file('comprobante_yape')?->store('pagos-yape', 'public'),
+                'informacion_yape' => $request->validated('metodo_pago') === 'yape' ? 'Yape Peláez Motors S.A.C. - adjuntar captura del comprobante.' : null,
             ]);
 
             return $venta;
@@ -73,5 +76,12 @@ class VentaController extends Controller
         $venta->load(['cliente', 'ordenServicio', 'detalles.repuesto', 'pagos']);
 
         return view('ventas.show', compact('venta'));
+    }
+
+    public function imprimir(Venta $venta): View
+    {
+        $venta->load(['cliente', 'ordenServicio.vehiculo', 'detalles.repuesto', 'pagos']);
+
+        return view('ventas.print', compact('venta'));
     }
 }

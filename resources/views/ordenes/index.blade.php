@@ -8,7 +8,7 @@
         <tbody>
         @forelse($ordenes as $orden)
             <tr>
-                <td>{{ $orden->id }}</td><td>{{ $orden->cliente->nombre_completo }}</td><td>{{ $orden->tecnico?->nombre_completo ?? 'Sin asignar' }}</td><td>{{ $orden->fecha_ingreso->format('d/m/Y') }}</td><td><span class="badge badge-state">{{ $orden->estado }}</span></td><td>S/ {{ number_format($orden->costo_mano_obra, 2) }}</td>
+                <td>{{ $orden->id }}</td><td>{{ $orden->cliente->nombre_completo }}<br><small class="text-muted">{{ $orden->vehiculo?->descripcion }}</small></td><td>{{ $orden->tecnico?->nombre_completo ?? 'Sin asignar' }}</td><td>{{ $orden->fecha_ingreso->format('d/m/Y') }}</td><td><span class="badge badge-state">{{ $orden->estado }}</span></td><td>S/ {{ number_format($orden->costo_mano_obra, 2) }}</td>
                 <td class="text-end">
                     <a class="btn btn-sm btn-outline-dark" href="{{ route('ordenes.show', $orden) }}"><i class="bi bi-eye"></i></a>
                     <a class="btn btn-sm btn-outline-primary" href="{{ route('ordenes.edit', $orden) }}"><i class="bi bi-pencil"></i></a>

@@ -7,11 +7,17 @@
 <div class="row g-3 mb-4">
     @foreach([
         ['Clientes', $totalClientes, 'bi-people'],
-        ['Tecnicos', $totalTecnicos, 'bi-person-gear'],
-        ['Repuestos', $totalRepuestos, 'bi-nut'],
+        ['Vehiculos', $totalVehiculos, 'bi-car-front'],
+        ['Servicios', $totalServicios, 'bi-clipboard2-pulse'],
         ['Pendientes', $serviciosPendientes, 'bi-hourglass-split'],
+        ['En proceso', $serviciosEnProceso, 'bi-gear-wide-connected'],
         ['Finalizados', $serviciosFinalizados, 'bi-check2-circle'],
-        ['Ventas del mes', 'S/ '.number_format($ventasMes, 2), 'bi-cash-coin'],
+        ['Tecnicos activos', $tecnicosActivos, 'bi-person-gear'],
+        ['Repuestos stock', $totalRepuestos, 'bi-nut'],
+        ['Insumos stock', $totalInsumos, 'bi-droplet'],
+        ['Ventas', $ventasRealizadas, 'bi-receipt'],
+        ['Ingresos dia', 'S/ '.number_format($ingresosDia, 2), 'bi-cash'],
+        ['Ingresos mes', 'S/ '.number_format($ventasMes, 2), 'bi-cash-coin'],
     ] as [$label, $value, $icon])
         <div class="col-12 col-md-6 col-xl-4">
             <article class="card stat-card shadow-sm">
@@ -47,6 +53,16 @@
                     </div>
                 @empty
                     <div class="list-group-item text-muted">No hay alertas de stock.</div>
+                @endforelse
+            </div>
+        </div>
+        <div class="card shadow-sm mt-3">
+            <div class="card-header bg-white fw-semibold">Insumos con bajo stock</div>
+            <div class="list-group list-group-flush">
+                @forelse($insumosBajoStock as $insumo)
+                    <div class="list-group-item d-flex justify-content-between"><span>{{ $insumo->nombre }}</span><span class="badge text-bg-warning">{{ $insumo->stock }}</span></div>
+                @empty
+                    <div class="list-group-item text-muted">No hay alertas de insumos.</div>
                 @endforelse
             </div>
         </div>

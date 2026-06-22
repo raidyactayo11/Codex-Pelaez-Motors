@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Cliente;
 use App\Models\DetalleVenta;
+use App\Models\Insumo;
 use App\Models\OrdenServicio;
+use App\Models\Repuesto;
 use App\Models\Tecnico;
 use App\Models\Venta;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\View\View;
 
 class ReporteController extends Controller
@@ -47,11 +50,32 @@ class ReporteController extends Controller
         return view('reportes.index', [
             'servicios' => $servicios,
             'ventas' => $ventas,
+            'inventarioRepuestos' => Repuesto::orderBy('nombre')->get(),
+            'inventarioInsumos' => Insumo::orderBy('nombre')->get(),
             'repuestosMasVendidos' => $repuestosMasVendidos,
             'clientesFrecuentes' => $clientesFrecuentes,
             'tecnicos' => Tecnico::orderBy('apellido')->get(),
             'desde' => $desde,
             'hasta' => $hasta,
         ]);
+    }
+
+    public function exportarExcel(Request $request): StreamedResponse
+    {
+        $ventas = Venta::with('cliente')->latest()->get();
+
+        return response()->streamDownload(function () use ($ventas) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Cliente', 'Fecha', 'Tipo', 'Total']);
+            foreach ($ventas as $venta) {
+                fputcsv($out, [$venta->cliente->nombre_completo, $venta->fecha->format('Y-m-d'), $venta->tipo, $venta->total]);
+            }
+            fclose($out);
+        }, 'reporte-ventas.csv', ['Content-Type' => 'text/csv']);
+    }
+
+    public function exportarPdf(Request $request): View
+    {
+        return $this->index($request)->with('modoImpresion', true);
     }
 }

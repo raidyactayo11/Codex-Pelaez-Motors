@@ -20,9 +20,9 @@
             <form method="POST" action="{{ route('login.authenticate') }}" class="vstack gap-3">
                 @csrf
                 <div>
-                    <label class="form-label">Correo</label>
-                    <input type="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" required autofocus>
-                    @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    <label class="form-label">Usuario, DNI o correo</label>
+                    <input name="login" value="{{ old('login') }}" class="form-control @error('login') is-invalid @enderror" required autofocus>
+                    @error('login')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
                 <div>
                     <label class="form-label">Contrasena</label>
@@ -34,6 +34,7 @@
                     <span class="form-check-label">Recordar sesion</span>
                 </label>
                 <button class="btn btn-primary w-100"><i class="bi bi-box-arrow-in-right"></i> Ingresar</button>
+                <a href="#" class="small text-center">Solicitar restablecimiento de contrasena</a>
             </form>
         </div>
     </section>

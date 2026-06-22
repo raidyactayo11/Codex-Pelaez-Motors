@@ -17,6 +17,11 @@
         </div>
         <div class="text-end fs-5"><div>Subtotal: S/ {{ number_format($venta->subtotal, 2) }}</div><strong>Total: S/ {{ number_format($venta->total, 2) }}</strong></div>
         <p class="mt-3"><strong>Metodo de pago:</strong> {{ $venta->pagos->first()?->metodo_pago }}</p>
+        @if($venta->pagos->first()?->metodo_pago === 'yape')
+            <p><strong>Estado Yape:</strong> {{ $venta->pagos->first()?->estado_yape }}</p>
+            @if($venta->pagos->first()?->comprobante_yape)<img src="{{ asset('storage/'.$venta->pagos->first()->comprobante_yape) }}" class="img-thumbnail" style="max-width: 220px;">@endif
+        @endif
+        <div class="mt-3 d-flex gap-2"><a href="{{ route('ventas.imprimir', $venta) }}" class="btn btn-dark"><i class="bi bi-printer"></i> Vista previa / PDF</a></div>
     </div>
 </div>
 @endsection

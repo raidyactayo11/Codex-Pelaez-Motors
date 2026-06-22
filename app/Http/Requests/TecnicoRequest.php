@@ -19,6 +19,7 @@ class TecnicoRequest extends FormRequest
             'apellido' => ['required', 'string', 'max:120'],
             'especialidad' => ['required', 'string', 'max:150'],
             'telefono' => ['nullable', 'string', 'max:25'],
+            'correo' => ['nullable', 'email', 'max:150'],
             'estado' => ['required', Rule::in(['activo', 'inactivo'])],
             'user_id' => ['nullable', 'exists:users,id'],
         ];

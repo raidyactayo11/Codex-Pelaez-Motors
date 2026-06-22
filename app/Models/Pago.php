@@ -10,7 +10,7 @@ class Pago extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['venta_id', 'fecha_pago', 'monto', 'metodo_pago', 'estado_pago', 'numero_operacion'];
+    protected $fillable = ['venta_id', 'fecha_pago', 'monto', 'metodo_pago', 'estado_pago', 'numero_operacion', 'comprobante_yape', 'estado_yape', 'informacion_yape'];
 
     protected function casts(): array
     {
