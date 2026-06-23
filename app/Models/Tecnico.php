@@ -32,4 +32,21 @@ class Tecnico extends Model
     {
         return "{$this->nombre} {$this->apellido}";
     }
+
+    public function estaOcupado(): bool
+    {
+        return $this->ordenesServicio()
+            ->where('archivado', false)
+            ->whereIn('estado', ['Pendiente', 'En diagnostico', 'En reparacion', 'Esperando repuestos', 'En Proceso'])
+            ->exists();
+    }
+
+    public function getDisponibilidadAttribute(): string
+    {
+        if ($this->estado !== 'activo') {
+            return 'Inactivo';
+        }
+
+        return $this->estaOcupado() ? 'Ocupado' : 'Libre';
+    }
 }

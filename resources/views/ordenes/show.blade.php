@@ -10,6 +10,7 @@
             <p><span class="badge badge-state">{{ $orden->estado }}</span></p>
             <dl class="row">
                 <dt class="col-sm-4">Motivo</dt><dd class="col-sm-8">{{ $orden->motivo_ingreso }}</dd>
+                <dt class="col-sm-4">Sintomas reportados</dt><dd class="col-sm-8">{{ $orden->sintomas_reportados ?: 'Sin registro' }}</dd>
                 <dt class="col-sm-4">Diagnostico</dt><dd class="col-sm-8">{{ $orden->diagnostico_tecnico }}</dd>
                 <dt class="col-sm-4">Trabajo realizado</dt><dd class="col-sm-8">{{ $orden->trabajo_realizado }}</dd>
                 <dt class="col-sm-4">Observaciones</dt><dd class="col-sm-8">{{ $orden->observaciones }}</dd>
@@ -32,6 +33,9 @@
             <div class="d-flex justify-content-between fs-5 pt-2"><span>Total</span><strong>S/ {{ number_format($orden->totalServicio(), 2) }}</strong></div>
             @if(in_array($orden->estado, ['Finalizado', 'Entregado']) && ! $orden->informeTecnico)
                 <form method="POST" action="{{ route('ordenes.informe.store', $orden) }}" class="mt-3">@csrf<button class="btn btn-primary w-100"><i class="bi bi-file-earmark-medical"></i> Generar informe</button></form>
+            @endif
+            @if(in_array($orden->estado, ['Finalizado', 'Entregado']) && ! $orden->archivado)
+                <form method="POST" action="{{ route('ordenes.archivar', $orden) }}" class="mt-2">@csrf @method('PUT')<button class="btn btn-outline-dark w-100"><i class="bi bi-archive"></i> Archivar en historial</button></form>
             @endif
         </div></div>
     </div>

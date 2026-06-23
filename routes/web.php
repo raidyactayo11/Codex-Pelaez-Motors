@@ -40,6 +40,8 @@ Route::middleware('auth')->group(function () {
     ]);
 
     Route::resource('ordenes', OrdenServicioController::class)->parameters(['ordenes' => 'ordene']);
+    Route::get('/ordenes-archivadas', [OrdenServicioController::class, 'archivadas'])->name('ordenes.archivadas');
+    Route::put('/ordenes/{orden}/archivar', [OrdenServicioController::class, 'archivar'])->name('ordenes.archivar');
     Route::resource('ventas', VentaController::class)->only(['index', 'create', 'store', 'show']);
     Route::get('/ventas/{venta}/imprimir', [VentaController::class, 'imprimir'])->name('ventas.imprimir');
     Route::resource('informes', InformeTecnicoController::class)->only(['index', 'show']);
@@ -54,7 +56,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', [TecnicoDashboardController::class, 'index'])->name('dashboard');
         Route::get('/servicios', [TecnicoDashboardController::class, 'servicios'])->name('servicios.index');
         Route::get('/servicios/{orden}', [TecnicoDashboardController::class, 'show'])->name('servicios.show');
+        Route::put('/servicios/{orden}/iniciar', [TecnicoDashboardController::class, 'iniciar'])->name('servicios.iniciar');
         Route::put('/servicios/{orden}', [TecnicoDashboardController::class, 'update'])->name('servicios.update');
+        Route::put('/servicios/{orden}/finalizar', [TecnicoDashboardController::class, 'finalizar'])->name('servicios.finalizar');
     });
 
     Route::prefix('cliente')->name('cliente.')->group(function () {

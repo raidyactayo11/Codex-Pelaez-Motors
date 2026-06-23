@@ -17,7 +17,7 @@ class OrdenServicioController extends Controller
 {
     public function index(): View
     {
-        $ordenes = OrdenServicio::with(['cliente', 'vehiculo', 'tecnico'])->latest()->paginate(10);
+        $ordenes = OrdenServicio::with(['cliente', 'vehiculo', 'tecnico'])->activas()->latest()->paginate(10);
 
         return view('ordenes.index', compact('ordenes'));
     }
@@ -28,7 +28,7 @@ class OrdenServicioController extends Controller
             'orden' => new OrdenServicio(['fecha_ingreso' => now(), 'estado' => 'Pendiente']),
             'clientes' => Cliente::orderBy('apellido')->get(),
             'vehiculos' => Vehiculo::with('cliente')->orderBy('placa')->get(),
-            'tecnicos' => Tecnico::where('estado', 'activo')->orderBy('apellido')->get(),
+            'tecnicos' => Tecnico::where('estado', 'activo')->with('ordenesServicio')->orderBy('apellido')->get(),
             'repuestos' => Repuesto::where('estado', 'activo')->orderBy('nombre')->get(),
             'insumos' => Insumo::where('estado', 'activo')->orderBy('nombre')->get(),
         ]);
@@ -37,15 +37,18 @@ class OrdenServicioController extends Controller
     public function store(OrdenServicioRequest $request): RedirectResponse
     {
         DB::transaction(function () use ($request) {
-            $data = $request->safe()->except(['repuestos', 'insumos', 'evidencias', 'firma_digital']);
-            if ($request->hasFile('firma_digital')) {
-                $data['firma_digital'] = $request->file('firma_digital')->store('firmas', 'public');
-            }
-
+            $data = $request->safe()->except([
+                'repuestos',
+                'insumos',
+                'evidencias',
+                'firma_digital',
+                'diagnostico_tecnico',
+                'trabajo_realizado',
+                'observaciones',
+                'recomendaciones',
+                'observaciones_finales',
+            ]);
             $orden = OrdenServicio::create($data);
-            $this->sincronizarRepuestos($orden, $request->validated('repuestos', []));
-            $this->sincronizarInsumos($orden, $request->validated('insumos', []));
-            $this->guardarEvidencias($orden, $request);
         });
 
         return redirect()->route('ordenes.index')->with('success', 'Orden de servicio registrada correctamente.');
@@ -66,7 +69,7 @@ class OrdenServicioController extends Controller
             'orden' => $ordene,
             'clientes' => Cliente::orderBy('apellido')->get(),
             'vehiculos' => Vehiculo::with('cliente')->orderBy('placa')->get(),
-            'tecnicos' => Tecnico::where('estado', 'activo')->orderBy('apellido')->get(),
+            'tecnicos' => Tecnico::where('estado', 'activo')->with('ordenesServicio')->orderBy('apellido')->get(),
             'repuestos' => Repuesto::where('estado', 'activo')->orderBy('nombre')->get(),
             'insumos' => Insumo::where('estado', 'activo')->orderBy('nombre')->get(),
         ]);
@@ -75,15 +78,18 @@ class OrdenServicioController extends Controller
     public function update(OrdenServicioRequest $request, OrdenServicio $ordene): RedirectResponse
     {
         DB::transaction(function () use ($request, $ordene) {
-            $this->devolverStockAnterior($ordene);
-            $data = $request->safe()->except(['repuestos', 'insumos', 'evidencias', 'firma_digital']);
-            if ($request->hasFile('firma_digital')) {
-                $data['firma_digital'] = $request->file('firma_digital')->store('firmas', 'public');
-            }
+            $data = $request->safe()->except([
+                'repuestos',
+                'insumos',
+                'evidencias',
+                'firma_digital',
+                'diagnostico_tecnico',
+                'trabajo_realizado',
+                'observaciones',
+                'recomendaciones',
+                'observaciones_finales',
+            ]);
             $ordene->update($data);
-            $this->sincronizarRepuestos($ordene, $request->validated('repuestos', []));
-            $this->sincronizarInsumos($ordene, $request->validated('insumos', []));
-            $this->guardarEvidencias($ordene, $request);
         });
 
         return redirect()->route('ordenes.index')->with('success', 'Orden de servicio actualizada correctamente.');
@@ -97,6 +103,26 @@ class OrdenServicioController extends Controller
         });
 
         return redirect()->route('ordenes.index')->with('success', 'Orden de servicio eliminada correctamente.');
+    }
+
+    public function archivadas(): View
+    {
+        $ordenes = OrdenServicio::with(['cliente', 'vehiculo', 'tecnico'])->archivadas()->latest('fecha_archivado')->paginate(10);
+
+        return view('ordenes.archivadas', compact('ordenes'));
+    }
+
+    public function archivar(OrdenServicio $orden): RedirectResponse
+    {
+        abort_unless(in_array($orden->estado, ['Finalizado', 'Entregado'], true), 422, 'Solo se pueden archivar servicios finalizados o entregados.');
+
+        $orden->update([
+            'archivado' => true,
+            'fecha_archivado' => now(),
+            'estado' => $orden->estado === 'Finalizado' ? 'Entregado' : $orden->estado,
+        ]);
+
+        return redirect()->route('ordenes.index')->with('success', 'Servicio archivado en el historial del cliente y vehiculo.');
     }
 
     private function sincronizarRepuestos(OrdenServicio $orden, array $items): void

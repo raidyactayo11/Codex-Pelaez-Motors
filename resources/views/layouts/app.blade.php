@@ -33,6 +33,7 @@
                 <a class="nav-link {{ request()->routeIs('repuestos.*') ? 'active' : '' }}" href="{{ route('repuestos.index') }}"><i class="bi bi-nut"></i>Repuestos</a>
                 <a class="nav-link {{ request()->routeIs('insumos.*') ? 'active' : '' }}" href="{{ route('insumos.index') }}"><i class="bi bi-droplet"></i>Insumos</a>
                 <a class="nav-link {{ request()->routeIs('ordenes.*') ? 'active' : '' }}" href="{{ route('ordenes.index') }}"><i class="bi bi-clipboard2-pulse"></i>Servicios</a>
+                <a class="nav-link {{ request()->routeIs('ordenes.archivadas') ? 'active' : '' }}" href="{{ route('ordenes.archivadas') }}"><i class="bi bi-archive"></i>Archivados</a>
                 <a class="nav-link {{ request()->routeIs('ventas.*') ? 'active' : '' }}" href="{{ route('ventas.index') }}"><i class="bi bi-receipt"></i>Ventas</a>
                 <a class="nav-link {{ request()->routeIs('informes.*') ? 'active' : '' }}" href="{{ route('informes.index') }}"><i class="bi bi-file-earmark-medical"></i>Informes</a>
                 <a class="nav-link {{ request()->routeIs('reportes.*') ? 'active' : '' }}" href="{{ route('reportes.index') }}"><i class="bi bi-bar-chart"></i>Reportes</a>

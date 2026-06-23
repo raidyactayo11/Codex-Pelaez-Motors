@@ -22,6 +22,7 @@ class OrdenServicio extends Model
         'fecha_salida',
         'tipo_servicio',
         'motivo_ingreso',
+        'sintomas_reportados',
         'diagnostico_tecnico',
         'trabajo_realizado',
         'observaciones',
@@ -29,6 +30,10 @@ class OrdenServicio extends Model
         'observaciones_finales',
         'firma_digital',
         'estado',
+        'archivado',
+        'fecha_archivado',
+        'fecha_inicio_tecnico',
+        'fecha_fin_tecnico',
         'costo_mano_obra',
     ];
 
@@ -37,6 +42,10 @@ class OrdenServicio extends Model
         return [
             'fecha_ingreso' => 'date',
             'fecha_salida' => 'date',
+            'archivado' => 'boolean',
+            'fecha_archivado' => 'datetime',
+            'fecha_inicio_tecnico' => 'datetime',
+            'fecha_fin_tecnico' => 'datetime',
             'costo_mano_obra' => 'decimal:2',
         ];
     }
@@ -93,5 +102,20 @@ class OrdenServicio extends Model
     public function totalServicio(): float
     {
         return (float) $this->costo_mano_obra + $this->totalRepuestos() + (float) $this->insumos->sum('pivot.subtotal');
+    }
+
+    public function scopeActivas($query)
+    {
+        return $query->where('archivado', false);
+    }
+
+    public function scopeArchivadas($query)
+    {
+        return $query->where('archivado', true);
+    }
+
+    public function estaEnTrabajo(): bool
+    {
+        return ! $this->archivado && in_array($this->estado, ['Pendiente', 'En diagnostico', 'En reparacion', 'Esperando repuestos', 'En Proceso'], true);
     }
 }

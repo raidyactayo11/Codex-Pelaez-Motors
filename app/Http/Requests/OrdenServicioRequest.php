@@ -43,6 +43,7 @@ class OrdenServicioRequest extends FormRequest
             'fecha_salida' => ['nullable', 'date', 'after_or_equal:fecha_ingreso'],
             'tipo_servicio' => ['required', Rule::in(['Mantenimiento', 'Reparacion'])],
             'motivo_ingreso' => ['required', 'string'],
+            'sintomas_reportados' => ['nullable', 'string'],
             'diagnostico_tecnico' => ['nullable', 'string'],
             'trabajo_realizado' => ['nullable', 'string'],
             'observaciones' => ['nullable', 'string'],
