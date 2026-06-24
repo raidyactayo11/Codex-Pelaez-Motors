@@ -5,8 +5,6 @@ namespace Database\Seeders;
 use App\Models\Cliente;
 use App\Models\Insumo;
 use App\Models\Repuesto;
-use App\Models\Tecnico;
-use App\Models\User;
 use App\Models\Vehiculo;
 use Illuminate\Database\Seeder;
 
@@ -14,23 +12,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name' => 'Administrador PELAEZ',
-            'email' => 'admin@pelaezmotors.test',
-            'username' => 'admin',
-            'password' => 'password123',
-            'role' => 'administrador',
-            'activo' => true,
-        ]);
-
-        $tecnicoUser = User::create([
-            'name' => 'Tecnico Principal',
-            'email' => 'tecnico@pelaezmotors.test',
-            'username' => 'tecnico01',
-            'password' => 'password123',
-            'role' => 'tecnico',
-            'activo' => true,
-        ]);
+        $this->call(DemoUsersSeeder::class);
 
         $cliente1 = Cliente::create(
             ['dni' => '45871236', 'nombre' => 'Carlos', 'apellido' => 'Mendoza', 'telefono' => '987654321', 'email' => 'carlos@example.com', 'direccion' => 'Av. Los Motores 125']
@@ -49,16 +31,6 @@ class DatabaseSeeder extends Seeder
             ['dni' => '70451289', 'nombre' => 'Lucia', 'apellido' => 'Ramos', 'telefono' => '956321478', 'email' => 'lucia@example.com', 'direccion' => 'Jr. Talleres 420', 'created_at' => now(), 'updated_at' => now()],
         ]);
         */
-
-        Tecnico::create([
-            'nombre' => 'Marco',
-            'apellido' => 'Salazar',
-            'especialidad' => 'Diagnostico electronico',
-            'telefono' => '999888777',
-            'correo' => 'marco.salazar@pelaezmotors.test',
-            'estado' => 'activo',
-            'user_id' => $tecnicoUser->id,
-        ]);
 
         Repuesto::insert([
             ['codigo' => 'FLT-001', 'nombre' => 'Filtro de aceite', 'categoria' => 'Motor', 'descripcion' => 'Filtro compatible multimarca', 'stock' => 25, 'stock_minimo' => 5, 'precio' => 38.50, 'estado' => 'activo', 'created_at' => now(), 'updated_at' => now()],
